@@ -1,0 +1,10 @@
+{
+  // Cucumber (official extension, cucumberopen.cucumber-official)
+  "cucumber.features": ["features/**/*.feature"],
+  "cucumber.glue": ["src/steps/**/*.ts", "src/support/**/*.ts"],
+
+  // Cucumber (Gherkin) Full Support (alexkrechik.cucumberautocomplete)
+  "cucumberautocomplete.steps": ["src/steps/**/*.ts"],
+  "cucumberautocomplete.strictGherkinCompletion": false,
+  "cucumberautocomplete.smartSnippets": true
+}

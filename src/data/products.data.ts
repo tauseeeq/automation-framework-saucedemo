@@ -1,0 +1,74 @@
+import type { Product, SortOption } from '../types';
+
+// Expected catalogue (seed data of saucedemo.com), in the site's default
+// "Name (A to Z)" order. Steps pick products by name, never by index.
+export const CATALOGUE: readonly Product[] = [
+  {
+    name: 'Sauce Labs Backpack',
+    description:
+      'carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.',
+    price: 29.99,
+  },
+  {
+    name: 'Sauce Labs Bike Light',
+    description:
+      "A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.",
+    price: 9.99,
+  },
+  {
+    name: 'Sauce Labs Bolt T-Shirt',
+    description:
+      'Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.',
+    price: 15.99,
+  },
+  {
+    name: 'Sauce Labs Fleece Jacket',
+    description:
+      "It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.",
+    price: 49.99,
+  },
+  {
+    name: 'Sauce Labs Onesie',
+    description:
+      "Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.",
+    price: 7.99,
+  },
+  {
+    name: 'Test.allTheThings() T-Shirt (Red)',
+    description:
+      'This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.',
+    price: 15.99,
+  },
+];
+
+export const DEFAULT_SORT: SortOption = 'Name (A to Z)';
+
+export function findProduct(name: string): Product {
+  const product = CATALOGUE.find((p) => p.name === name);
+  if (!product) {
+    throw new Error(`"${name}" is not in the expected catalogue (src/data/products.data.ts).`);
+  }
+  return product;
+}
+
+// Expected product order for a sort option, derived from the catalogue so no
+// order is hardcoded. Array.sort is stable, so products with equal prices keep
+// their A-Z order, which is what the site does.
+export function expectedOrder(option: SortOption): string[] {
+  const products = [...CATALOGUE];
+  switch (option) {
+    case 'Name (A to Z)':
+      products.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    case 'Name (Z to A)':
+      products.sort((a, b) => b.name.localeCompare(a.name));
+      break;
+    case 'Price (low to high)':
+      products.sort((a, b) => a.price - b.price);
+      break;
+    case 'Price (high to low)':
+      products.sort((a, b) => b.price - a.price);
+      break;
+  }
+  return products.map((p) => p.name);
+}
